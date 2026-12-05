@@ -1,0 +1,168 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..9f59b08
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,4 @@
++node_modules
++/build
++.env
++.DS_Store
+diff --git a/package.json b/package.json
+index 03de6bc..74e081d 100644
+--- a/package.json
++++ b/package.json
+@@ -7,8 +7,6 @@
+     "@testing-library/jest-dom": "^5.16.4",
+     "@testing-library/react": "^13.3.0",
+     "@testing-library/user-event": "^13.5.0",
+-    "emailjs": "^4.0.0",
+-    "emailjs-com": "^3.2.0",
+     "framer-motion": "^10.18.0",
+     "number-counter": "^1.0.3",
+     "react": "^18.2.0",
+diff --git a/public/index.html b/public/index.html
+index a6488ee..3e8aa9c 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="utf-8" />
+     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+-    <meta name="viewport" content="width=device-width, initial-scale=1,  />
++    <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <meta name="theme-color" content="#000000" />
+     <meta
+       name="description"
+@@ -35,7 +35,7 @@
+       work correctly both with client-side routing and a non-root public URL.
+       Learn how to configure a non-root public URL by running `npm run build`.
+     -->
+-    <title>React App</title>
++    <title>FitClub</title>
+   </head>
+   <body>
+     <noscript>You need to enable JavaScript to run this app.</noscript>
+diff --git a/src/components/Reason.jsx b/src/components/Reason.jsx
+index 28a11f6..0a87ef0 100644
+--- a/src/components/Reason.jsx
++++ b/src/components/Reason.jsx
+@@ -14,15 +14,15 @@ return(
+     <div className='Reason' id="three">
+         <div className="left-r">
+             <img src={image_1} alt=""/>
+-            <img src={image_2} />
+-            <img src={image_3} />
+-            <img src={image_4} />
++            <img alt="" src={image_2} />
++            <img alt="" src={image_3} />
++            <img alt="" src={image_4} />
+         </div>
+         <div className="why">
+             <span>SOME REason</span>
+            <div className='header-r'><span className='stroke'>why</span>
+-            <span>choose us?</span></div> <span id='hi'><img src={tick}/>over 140+ expert coaches</span><span  id='ello'><img src={tick}/>TRAIN SMARTER AND FASTER THAN BEFORE</span><span  id='hello'><img src={tick}/>1 FREE PROGRAM FOR NEW MEMBER</span><span id='cello'><img src={tick}/>RELIABLE PARTNERS</span> 
+-            <div className="ad"><span>OUR PARTNERS</span><img src={adidas} /><img src={nike} /><img src={nb} /></div>
++            <span>choose us?</span></div> <span id='hi'><img alt="" src={tick}/>over 140+ expert coaches</span><span  id='ello'><img alt="" src={tick}/>TRAIN SMARTER AND FASTER THAN BEFORE</span><span  id='hello'><img alt="" src={tick}/>1 FREE PROGRAM FOR NEW MEMBER</span><span id='cello'><img alt="" src={tick}/>RELIABLE PARTNERS</span> 
++            <div className="ad"><span>OUR PARTNERS</span><img alt="" src={adidas} /><img alt="" src={nike} /><img alt="" src={nb} /></div>
+ 
+ 
+         </div>
+diff --git a/src/components/header.jsx b/src/components/header.jsx
+index 7d82970..bbf9c35 100644
+--- a/src/components/header.jsx
++++ b/src/components/header.jsx
+@@ -1,4 +1,4 @@
+-import react,{useState} from 'react';
++import {useState} from 'react';
+ import Logo from "../assets/logo.png"
+ import "./header.css";
+ import bars from "../assets/bars.png"
+@@ -17,7 +17,7 @@ return (
+   
+ 
+     <div classname="header">
+-        <img className="logo" src={Logo} />
++        <img alt="" className="logo" src={Logo} />
+         {menuopen===false&& mobile===true?(
+           <div className="bye"style={{backgroundColor:"var(--appColor)",width:"30px",height:"30px",zIndex:"6",padding:'0.5rem',borderRadius:"10px",position:'fixed',right:"0",top:"0.8rem"}}><img id="bar"src={bars} alt="" onClick={()=>setMenuOpen(true)} /></div>
+         ):(
+diff --git a/src/components/hero.jsx b/src/components/hero.jsx
+index f926064..7cd98b0 100644
+--- a/src/components/hero.jsx
++++ b/src/components/hero.jsx
+@@ -33,13 +33,13 @@ export default function Hero(){
+                  </div>
+             <div className="right-h">
+                 <button id="join">Join</button>
+-                <img src={hero_img} className="heroimg" />
++                <img alt="" src={hero_img} className="heroimg" />
+                 <motion.img 
+                  initial={{x:150}} whileInView={{x:0}} transition={transition} src={hero_img_back} className="curve"  />  
+                 <div class="hero-btn"><button>Get Started</button><button>Learn More</button></div>   
+                
+                <motion.div 
+-               initial={{x:100}} whileInView={{x:0}} transition={transition}className="heart-rate">  <img src={Heart} className="heart"  />  <p className="note" style={{paddingTop:"25px",position:"relative",top:"30px"}}>Heart Rate</p> <p style={{fontSize:'22px',color:"white",}}>160 bpm</p></motion.div>
++               initial={{x:100}} whileInView={{x:0}} transition={transition}className="heart-rate">  <img alt="" src={Heart} className="heart"  />  <p className="note" style={{paddingTop:"25px",position:"relative",top:"30px"}}>Heart Rate</p> <p style={{fontSize:'22px',color:"white",}}>160 bpm</p></motion.div>
+ 
+                                                                                                          
+             </div>
+diff --git a/src/components/join.jsx b/src/components/join.jsx
+index 83aadc8..b8b041d 100644
+--- a/src/components/join.jsx
++++ b/src/components/join.jsx
+@@ -43,11 +43,11 @@ function Join(){
+                  <div className="blur blur1"></div>
+                  <div className="blur blur2"></div>
+                  <footer>
+-                        <img src={github} />
+-                        <img src={linkedin} />
+-                        <img src={insta} />
++                        <img alt="" src={github} />
++                        <img alt="" src={linkedin} />
++                        <img alt="" src={insta} />
+                  </footer>
+-                 <div id="noot"><img  id="logo" src={logo} /></div>
++                 <div id="noot"><img alt=""  id="logo" src={logo} /></div>
+         </div>
+     )
+ }
+diff --git a/src/components/plan.jsx b/src/components/plan.jsx
+index add4cec..d667d92 100644
+--- a/src/components/plan.jsx
++++ b/src/components/plan.jsx
+@@ -24,7 +24,7 @@ function Plan(){
+                             {plan.features.map((feature,i)=>(
+ 
+                             <div className="feature">
+-                                <img src={whitetick} />
++                                <img alt="" src={whitetick} />
+                                  <span key={i}>{feature}</span>
+                             </div>           
+                             ))}
+diff --git a/src/components/program.jsx b/src/components/program.jsx
+index 3808de7..5fb3e92 100644
+--- a/src/components/program.jsx
++++ b/src/components/program.jsx
+@@ -12,7 +12,7 @@ import Right from "../assets/rightArrow.png"
+         <div className="programcategories">
+           {programsData.map((program)=>(
+           <div className="category"><span>{program.image}</span><span>{program.heading}</span><span>{program.details}</span>
+-         <div className="joinnow"><span>Join Now </span><img src={Right}  style={{marginTop:"15px",width:"16px",height:"12px"}}/></div> 
++         <div className="joinnow"><span>Join Now </span><img alt="" src={Right}  style={{marginTop:"15px",width:"16px",height:"12px"}}/></div> 
+           </div>
+          ))}
+         </div>
+diff --git a/src/components/testimonial.jsx b/src/components/testimonial.jsx
+index 444bb7e..539a806 100644
+--- a/src/components/testimonial.jsx
++++ b/src/components/testimonial.jsx
+@@ -27,7 +27,7 @@ function Testimonial(){
+                 <motion.div
+                 initial={{opacity:0,x:-150}} whileInView={{opacity:1,x:0}} transition={transition}></motion.div>
+                 <motion.div  initial={{opacity:0,x:150}} whileInView={{opacity:1,x:0}} transition={transition}></motion.div>
+-                <span id='arrow'><img onClick={()=>{value===0?setValue(tvalue-1):setValue((prev)=>prev-1)}} src={left} /> < img onClick={()=>{value===tvalue-1?setValue(0):setValue((prev)=>prev+1) }} src={right} / ></span>
++                <span id='arrow'><img alt="" onClick={()=>{value===0?setValue(tvalue-1):setValue((prev)=>prev-1)}} src={left} /> <img alt="" onClick={()=>{value===tvalue-1?setValue(0):setValue((prev)=>prev+1) }} src={right} / ></span>
+               <motion.img 
+               id="hi" key={value}initial={{opacity:0,x:100}}animate={{opacity:1,x:0}}transition={{transition}}src={testimonialsData[value].image} alt="" />  
+             </div>
